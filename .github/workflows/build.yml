@@ -1,0 +1,39 @@
+name: STM32 firmware and host tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build and diagram dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm python3-matplotlib python3-numpy
+      - name: Run host peripheral-model tests
+        run: |
+          bash tools/run_host_tests.sh
+          count=$(grep -h -c '^\[PASS\]' host_tests/{A_UART,B_SPI,C_I2C}.txt | awk '{s+=$1} END {print s}')
+          test "$count" = 17
+          echo "17 host-model checks passed; not Proteus evidence." >> "$GITHUB_STEP_SUMMARY"
+      - name: Build standalone Cortex-M4 images
+        run: |
+          set -o pipefail
+          CC=clang OBJCOPY=llvm-objcopy bash tools/build_standalone.sh | tee host_tests/arm_build.txt
+      - name: Generate reference wiring and ideal waveforms
+        run: /usr/bin/python3 tools/generate_reference_diagrams.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stm32-lab-generated-files
+          path: |
+            projects/*/Prebuilt/*
+            host_tests/*.txt
+            reference_diagrams/*
+          if-no-files-found: error
+          retention-days: 30
