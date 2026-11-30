@@ -1,0 +1,24 @@
+=== C / I2C: host PCF8574 + HD44780 model ===
+I2C LCD Ready (PCF8574)
+RPM: 1450 RUN | Temp: 42.8 C
+LCD |RPM: 1450 RUN   |
+    |Temp: 42.8 C    |
+[PASS] 0x27 address, 4-bit initialization and both rows
+RPM: 1460 RUN | Temp: 42.9 C
+LCD |RPM: 1460 RUN   |
+    |Temp: 42.9 C    |
+[PASS] periodic values update
+RPM: 0 IDLE | Temp: 43.5 C
+LCD |RPM: 0 IDLE     |
+    |Temp: 43.5 C    |
+[PASS] IDLE and trailing-space cleanup
+ERROR: LCD transfer failed
+ERROR: LCD I2C retry failed
+[PASS] missing expander NACK and retry
+I2C LCD recovered
+RPM: 0 IDLE | Temp: 43.6 C
+LCD |RPM: 0 IDLE     |
+    |Temp: 43.6 C    |
+[PASS] reinitialization after reconnect
+Model transfers: 640 expander writes.
+RESULT: 5 checks passed (host peripheral model; no Proteus run).

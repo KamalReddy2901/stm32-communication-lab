@@ -1,0 +1,34 @@
+=== A / UART: host model ===
+STM32 UART Ready
+Commands: START STOP RESET STATUS (Enter)
+Machine: STOPPED | Temp: 36.5 C | Count: 0
+[PASS] initial state and LED off
+> start
+
+OK START
+Machine: RUNNING | Temp: 36.5 C | Count: 0
+[PASS] case-insensitive START; CRLF not double-executed
+Machine: RUNNING | Temp: 36.6 C | Count: 5
+[PASS] one running sample increments count
+Machine: RUNNING | Temp: 36.7 C | Count: 10
+> STOP
+OK STOP
+Machine: STOPPED | Temp: 36.7 C | Count: 10
+Machine: STOPPED | Temp: 36.6 C | Count: 10
+[PASS] STOP freezes count and LED off
+> STATUS
+
+Machine: STOPPED | Temp: 36.6 C | Count: 10
+> BAD
+
+ERR: use START, STOP, RESET, STATUS
+> ABCDEFGHIJKLMNOPQRST
+
+ERR: command too long
+[PASS] STATUS, unknown and overlong commands
+> RESET
+
+OK RESET
+Machine: STOPPED | Temp: 36.5 C | Count: 0
+[PASS] RESET clears counter and restores defaults
+RESULT: 6 checks passed (host peripheral model; no Proteus run).

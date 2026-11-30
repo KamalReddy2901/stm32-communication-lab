@@ -11,7 +11,8 @@ Three independent industrial communication activities (20 November 2026).
 ## Build and test
 
 - Run `bash tools/build_standalone.sh` with Clang, LLD and llvm-objcopy to produce ARM ELF, HEX and BIN for each activity.
-- Run `bash tools/run_host_tests.sh` with a native C compiler.
+- Run `bash tools/run_host_tests.sh` with a native C compiler. See [UART test results](host_tests/A_UART.txt), [SPI test results](host_tests/B_SPI.txt), [I2C test results](host_tests/C_I2C.txt), and [ARM build log](host_tests/arm_build.txt).
+- Run `python3 tools/generate_reference_diagrams.py` with Matplotlib and NumPy installed to regenerate PNG and SVG reference wiring and nominal waveforms.
 - For STM32 HAL, open the corresponding hand-authored IOC in CubeMX, confirm configuration, generate STM32CubeIDE code and copy the HAL_Source/Core files over generated Core files using `python tools/install_hal.py projects/A_UART /path/to/generated/project` (substitute the other activity names as needed).
 
 ## Wiring and simulation
@@ -24,6 +25,6 @@ Use STM32F446RE at HSI 16 MHz. All grounds common. Separate circuits.
 
 ## Verification status
 
-The original package's ARM builds succeeded and native peripheral-model tests passed 17 checks (UART 6, SPI 6, I2C 5). Machine readings are synthetic. Native tests are not Proteus simulations. HAL compilation, IOC import, and target execution are unverified. The standalone binaries are not HAL binaries. Native Proteus projects, measured waveform screenshots, and actual simulation video remain to be produced in Proteus. The separate assignment ZIP contains the PDF report, reference diagrams, prebuilt firmware and host-test walkthrough; those binary assets have not been uploaded here.
+The original package's ARM builds succeeded and native peripheral-model tests passed 17 checks (UART 6, SPI 6, I2C 5), rerun on 30 November 2026. Machine readings are synthetic. Native tests are not Proteus simulations. HAL compilation, IOC import, and target execution are unverified. The standalone binaries are not HAL binaries. Native Proteus projects, measured waveform screenshots, and actual simulation video remain to be produced in Proteus. The separate assignment ZIP contains the PDF report, reference diagrams, prebuilt firmware and host-test walkthrough; those binary assets have not been uploaded here.
 
 Repository: https://github.com/KamalReddy2901/stm32-communication-lab

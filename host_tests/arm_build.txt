@@ -1,0 +1,3 @@
+A_UART: built 3600 byte ARM image
+B_SPI: built 5472 byte ARM image
+C_I2C: built 3804 byte ARM image

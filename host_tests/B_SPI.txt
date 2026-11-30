@@ -1,0 +1,26 @@
+=== B / SPI: host W25Q32JV model ===
+SPI Data Logger
+JEDEC ID: EF 40 16
+Writing data ... OK
+Readback OK | Seq: 1 | RPM: 1450 | Temp: 42.8 C | Count: 256
+[PASS] JEDEC ID, WEL, BUSY polling, 16-byte readback
+Writing data ... OK
+Readback OK | Seq: 2 | RPM: 1460 | Temp: 42.9 C | Count: 264
+[PASS] periodic record at next slot
+SPI Data Logger
+JEDEC ID: EF 40 16
+Writing data ... OK
+Readback OK | Seq: 3 | RPM: 1470 | Temp: 43.0 C | Count: 272
+[PASS] reboot resumes nonvolatile log without erase
+Log sector erased (full)
+Writing data ... OK
+Readback OK | Seq: 257 | RPM: 1510 | Temp: 42.8 C | Count: 2304
+[PASS] full-sector rollover, page bounds and erase sequence
+Writing data ... OK
+ERROR: readback mismatch
+[PASS] corrupt readback halts logger
+SPI Data Logger
+ERROR: W25Q32JV absent or wrong JEDEC ID
+[PASS] wrong JEDEC ID prevents write
+Model transactions: 258 page programs, 1 sector erase, 262 reads.
+RESULT: 6 checks passed (host peripheral model; no Proteus run).
